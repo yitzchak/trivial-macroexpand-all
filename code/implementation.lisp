@@ -1,10 +1,10 @@
 (in-package #:trivial-macroexpand-all)
 
 (eval-when (:compile-toplevel :load-toplevel :execute)
-  #+(or abcl allegro ccl clisp cmucl corman ecl lispworks mkcl sbcl scl)
+  #+(or abcl allegro ccl clisp cmucl corman ecl egcl lispworks mkcl sbcl scl)
   (pushnew :macroexpand-all *features*)
 
-  #+(or abcl ccl cmucl ecl sbcl)
+  #+(or abcl ccl cmucl ecl egcl sbcl)
   (pushnew :macroexpand-all/env *features*)
 
   #+clasp
@@ -33,6 +33,8 @@
           (ccl:macroexpand-all form)
           #+ecl
           (walker:macroexpand-all form env)
+          #+egcl
+          (egcl-ext:macroexpand-all form env)
           #+lispworks
           (walker:walk-form form)
           #+mkcl
